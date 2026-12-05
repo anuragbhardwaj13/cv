@@ -200,7 +200,7 @@ export const RESUME_DATA = {
       logo: "",
       link: {
         label: "Live Link",
-        href: "https://quiz-master-ab.vercel.app/",
+        href: "https://quiz.anuragb.dev/",
       },
     },
     {
