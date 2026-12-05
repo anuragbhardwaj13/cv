@@ -9,75 +9,88 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
 } from "@/components/ui/command";
-import { Button } from "./ui/button";
-import { CommandIcon } from "lucide-react";
 
 interface Props {
   links: { url: string; title: string }[];
+  sections: { id: string; title: string }[];
+  email: string;
 }
 
-export const CommandMenu = ({ links }: Props) => {
+export const CommandMenu = ({ links, sections, email }: Props) => {
   const [open, setOpen] = React.useState(false);
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === "j" && (e.metaKey || e.ctrlKey)) {
+      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setOpen((open) => !open);
+        setOpen((o) => !o);
       }
     };
-
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
   }, []);
 
+  const run = (fn: () => void) => {
+    setOpen(false);
+    fn();
+  };
+
   return (
     <>
-      <p className="fixed bottom-0 left-0 right-0 hidden border-t border-t-muted bg-white p-1 text-center text-sm text-muted-foreground print:hidden xl:block">
-        Press{" "}
-        <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-          <span className="text-xs">⌘</span>J
-        </kbd>{" "}
-        to open the command menu
-      </p>
-      <Button
-        onClick={() => setOpen((open) => !open)}
-        variant="outline"
-        size="icon"
-        className="fixed bottom-4 right-4 flex rounded-full shadow-2xl print:hidden xl:hidden"
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="hidden items-center gap-1.5 border border-rule px-2 py-1 transition-colors hover:border-ink hover:text-ink md:inline-flex"
+        aria-label="Open command menu"
       >
-        <CommandIcon className="my-6 size-6" />
-      </Button>
+        <kbd className="font-mono">⌘K</kbd>
+      </button>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Type a command or search..." />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Actions">
-            <CommandItem
-              onSelect={() => {
-                setOpen(false);
-                window.print();
-              }}
-            >
-              <span>Print</span>
-            </CommandItem>
-          </CommandGroup>
-          <CommandGroup heading="Links">
-            {links.map(({ url, title }) => (
+        <CommandInput
+          placeholder="Jump to a section, open a link…"
+          className="font-serif text-base"
+        />
+        <CommandList className="font-serif">
+          <CommandEmpty>Nothing here.</CommandEmpty>
+          <CommandGroup heading="Go to">
+            {sections.map((s) => (
               <CommandItem
-                key={url}
-                onSelect={() => {
-                  setOpen(false);
-                  window.open(url, "_blank");
-                }}
+                key={s.id}
+                onSelect={() =>
+                  run(() =>
+                    document
+                      .getElementById(s.id)
+                      ?.scrollIntoView({ behavior: "smooth" }),
+                  )
+                }
               >
-                <span>{title}</span>
+                {s.title}
               </CommandItem>
             ))}
           </CommandGroup>
-          <CommandSeparator />
+          <CommandGroup heading="Do">
+            <CommandItem
+              onSelect={() =>
+                run(() => navigator.clipboard?.writeText(email))
+              }
+            >
+              Copy email address
+            </CommandItem>
+            <CommandItem onSelect={() => run(() => window.print())}>
+              Save résumé as PDF
+            </CommandItem>
+          </CommandGroup>
+          <CommandGroup heading="Elsewhere">
+            {links.map(({ url, title }) => (
+              <CommandItem
+                key={url}
+                onSelect={() => run(() => window.open(url, "_blank"))}
+              >
+                {title}
+              </CommandItem>
+            ))}
+          </CommandGroup>
         </CommandList>
       </CommandDialog>
     </>

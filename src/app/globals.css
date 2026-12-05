@@ -4,65 +4,49 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
+    /* Portfolio palette: warm paper, near-black ink, one vermilion accent. */
+    --paper: 42 33% 93%;
+    --ink: 40 12% 9%;
+    --ink-soft: 38 7% 34%;
+    --ink-faint: 38 6% 52%;
+    --rule: 40 16% 80%;
+    --accent-ink: 14 78% 44%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-
-    --primary: 220.9 39.3% 11%;
-    --primary-foreground: 210 20% 98%;
-
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
-
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
-
-    --accent: 220 14.3% 95.9%;
-    --accent-foreground: 220.9 39.3% 11%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 224 71.4% 4.1%;
-
-    --radius: 0.5rem;
+    /* shadcn tokens, mapped onto the same palette for the dialog/drawer. */
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: var(--paper);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--paper);
+    --secondary: 40 20% 88%;
+    --secondary-foreground: var(--ink);
+    --muted: 40 20% 88%;
+    --muted-foreground: var(--ink-soft);
+    --accent: 40 20% 88%;
+    --accent-foreground: var(--ink);
+    --destructive: 0 70% 45%;
+    --destructive-foreground: var(--paper);
+    --border: var(--rule);
+    --input: var(--rule);
+    --ring: var(--ink);
+    --radius: 0.125rem;
   }
 
-  .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-
-    --primary: 210 20% 98%;
-    --primary-foreground: 220.9 39.3% 11%;
-
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: 45 10% 7%;
+      --ink: 40 22% 89%;
+      --ink-soft: 40 8% 66%;
+      --ink-faint: 40 5% 47%;
+      --rule: 40 6% 20%;
+      --accent-ink: 16 85% 62%;
+      --secondary: 40 6% 14%;
+      --muted: 40 6% 14%;
+      --accent: 40 6% 14%;
+    }
   }
 }
 
@@ -70,11 +54,165 @@
   * {
     @apply border-border;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  html,
   body {
-    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-paper font-serif text-ink antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: hsl(var(--accent-ink));
+    color: hsl(var(--paper));
+  }
+  a:focus-visible {
+    outline: 1px solid hsl(var(--accent-ink));
+    outline-offset: 3px;
   }
 }
 
-.print-force-new-page {
-  page-break-before: always;
+@layer components {
+  .meta {
+    @apply font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint;
+  }
+  .link {
+    @apply underline decoration-rule decoration-1 underline-offset-[5px] transition-colors hover:text-accent-ink hover:decoration-accent-ink;
+  }
+}
+
+/* ── Signature pieces ─────────────────────────────── */
+
+.hero-name {
+  font-size: clamp(4.25rem, 17.5vw, 17rem);
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  .grain {
+    opacity: 0.045;
+  }
+}
+
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: hsl(var(--accent-ink));
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse 2.2s ease-out infinite;
+}
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.4em;
+  line-height: 0.78;
+  margin: 0.06em 0.12em 0 0;
+  color: hsl(var(--accent-ink));
+}
+
+/* Featured work stacks like a deck of cards as you scroll. */
+@media (min-width: 768px) and (min-height: 700px) {
+  .stack-panel {
+    position: sticky;
+    top: var(--stack-top);
+    box-shadow: 0 -1px 0 hsl(var(--rule));
+  }
+}
+
+/* Scroll-driven reveal, CSS only; skipped where unsupported or unwanted. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .pulse-dot::after {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm 14mm;
+  }
+  :root {
+    --paper: 0 0% 100%;
+    --ink: 0 0% 5%;
+    --ink-soft: 0 0% 25%;
+    --ink-faint: 0 0% 40%;
+    --rule: 0 0% 82%;
+    --accent-ink: 0 0% 5%;
+  }
+  body {
+    font-size: 10.5pt;
+  }
+  li,
+  article {
+    break-inside: avoid;
+  }
+  .hero-name {
+    font-size: 40pt;
+  }
+  .reveal {
+    animation: none !important;
+  }
+  .dropcap::first-letter {
+    float: none;
+    font-size: inherit;
+    margin: 0;
+    color: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+  }
 }
