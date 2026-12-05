@@ -263,13 +263,13 @@ export const RESUME_DATA = {
       title: "DevTools",
       kind: "Personal",
       featured: false,
-      tagline: "Ten developer utilities, all client-side",
-      techStack: ["JavaScript", "HTML", "CSS"],
+      tagline: "52 dev & QA tools that run in the browser",
+      techStack: ["JavaScript", "ES Modules", "Service Worker", "HTML", "CSS"],
       description:
-        "Diff, encoders, formatters, hashing, JWT decoding and converters in the browser, with light and dark mode.",
+        "Log viewer, JSON diff and type generation, JWT, regex, cURL converter, test data and more, all client-side and offline-capable, with no build step.",
       link: {
-        label: "tools.anurag.one",
-        href: "https://tools.anurag.one/",
+        label: "tools.anuragb.dev",
+        href: "https://tools.anuragb.dev/",
       },
     },
     {
