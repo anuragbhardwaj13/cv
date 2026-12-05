@@ -129,7 +129,61 @@ export const RESUME_DATA = {
   ]
   ,
   projects: [
-    
+    {
+      title: "The Mango Travel - Tour Company Website [Freelance]",
+      techStack: [
+        "Next.js 16",
+        "TypeScript",
+        "Tailwind CSS",
+        "Sanity CMS",
+        "next-intl",
+        "Cloudflare Workers",
+      ],
+      description:
+        "Multilingual (EN/ES/FR) website for a boutique travel company in Varanasi, with a headless Sanity CMS the owner uses to edit tours, prices and reviews, an enquiry flow with spam protection, and a fully prerendered site that redeploys on every CMS publish.",
+      logo: "",
+      link: {
+        label: "Live Link",
+        href: "https://mango-travel.a4anurag13.workers.dev/",
+      },
+    },
+    {
+      title: "BarberBook - Client Book PWA for Barbers",
+      techStack: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "PWA",
+        "Supabase",
+        "PostgreSQL",
+        "Cloudflare Pages",
+      ],
+      description:
+        "Installable PWA that remembers every client's haircut, with notes and photos, running on iPhone, Android and desktop from one codebase. Supabase backend with row-level security, Google sign-in, and an offline demo mode backed by IndexedDB.",
+      logo: "",
+      link: {
+        label: "Live Link",
+        href: "https://barberbook-ai9.pages.dev/",
+      },
+    },
+    {
+      title: "Master Miller - E-Commerce Store [Freelance]",
+      techStack: [
+        "Next.js 15",
+        "TypeScript",
+        "Tailwind CSS",
+        "Firebase",
+        "Cloudinary",
+        "Vercel",
+      ],
+      description:
+        "Bilingual (English & Hindi) e-commerce store for an organic fresh-milling shop in Gurugram, with cart, WhatsApp checkout, and a Firebase-authenticated admin panel to manage the product catalog and images.",
+      logo: "",
+      link: {
+        label: "mastermillerstore.com",
+        href: "https://www.mastermillerstore.com/",
+      },
+    },
     {
       title: "Short Videos App - Yathartha Khabar [Freelance]",
       techStack: [
