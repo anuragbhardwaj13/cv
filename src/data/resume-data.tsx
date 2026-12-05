@@ -185,6 +185,25 @@ export const RESUME_DATA = {
       },
     },
     {
+      title: "QuizMaster AI - AI-Powered MCQ Platform",
+      techStack: [
+        "Next.js 14",
+        "TypeScript",
+        "PostgreSQL (Neon)",
+        "Prisma",
+        "Groq LLM",
+        "Tailwind CSS",
+        "Vercel",
+      ],
+      description:
+        "AI quiz platform for Indian school and competitive exams (JEE, NEET, UPSC, SSC) that generates exam-pattern MCQs from a topic or uploaded PDF, with curriculum-aligned questions, robust LLM output parsing with retries, and scheduled email jobs via Resend.",
+      logo: "",
+      link: {
+        label: "Live Link",
+        href: "https://quiz-master-ab.vercel.app/",
+      },
+    },
+    {
       title: "Short Videos App - Yathartha Khabar [Freelance]",
       techStack: [
         "Mobile Application Developer","Flutter","Firebase"," MVC Architecture"
