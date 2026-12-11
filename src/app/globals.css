@@ -216,3 +216,108 @@
     font-weight: inherit;
   }
 }
+
+/* ── Scratchpad: the room goes dark, the sheet stays lit ── */
+
+.pad-band {
+  background: hsl(var(--paper));
+  color: hsl(var(--ink));
+}
+.pad-band[data-lit="true"] {
+  --paper: 40 12% 8%;
+  --ink: 40 33% 92%;
+  --ink-soft: 40 10% 70%;
+  --ink-faint: 40 6% 55%;
+  --accent-ink: 16 85% 62%;
+}
+.pad-band,
+.pad-band h2,
+.pad-band h2 *,
+.pad-band p {
+  transition: background-color 0.7s ease, color 0.7s ease;
+}
+
+/* Paper stays paper in either theme, lit or not. */
+.pad-sheet,
+.pad-note {
+  --paper: 42 45% 96%;
+  --ink: 40 12% 9%;
+  --ink-soft: 38 7% 34%;
+  --ink-faint: 38 6% 44%;
+  --accent-ink: 14 78% 44%;
+  --pen-0: hsl(40 12% 9%);
+  --pen-1: hsl(14 78% 44%);
+  --pen-2: hsl(176 82% 24%);
+  background: hsl(var(--paper));
+  color: hsl(var(--ink));
+}
+.pad-sheet {
+  box-shadow: 0 0 0 1px hsl(var(--ink) / 0.14);
+  transform: rotate(-1.2deg) scale(0.975);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.9s ease,
+    filter 0.7s ease;
+}
+[data-lit="true"] .pad-sheet {
+  transform: none;
+  box-shadow: 0 30px 90px -20px hsl(16 85% 55% / 0.38);
+}
+@media (prefers-color-scheme: dark) {
+  .pad-band[data-lit="false"] .pad-sheet {
+    filter: brightness(0.7);
+  }
+}
+.pad-surface {
+  background-image: radial-gradient(hsl(var(--ink) / 0.17) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+.pad-note:nth-child(odd) { transform: rotate(-1deg); }
+.pad-note:nth-child(3n) { transform: rotate(1.2deg); }
+
+/* Fingers scroll past the sheet until the visitor chooses to draw. */
+.pad-arm { display: none; }
+@media (any-pointer: coarse) {
+  .pad-arm { display: inline-flex; }
+}
+
+.pad-ring path,
+.pad-ghost path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.pad-ring path {
+  stroke: hsl(var(--accent-ink));
+  stroke-width: 4;
+}
+.pad-ghost path {
+  stroke: hsl(var(--ink) / 0.2);
+  stroke-width: 7;
+}
+[data-seen="true"] :is(.pad-ring, .pad-ghost) path {
+  animation: pad-draw 0.45s ease-out forwards;
+}
+[data-seen="true"] .pad-ring path {
+  animation-duration: 1s;
+  animation-delay: 0.3s;
+}
+[data-seen="true"] .pad-ghost path:nth-child(1) { animation-delay: 0.9s; animation-duration: 0.8s; }
+[data-seen="true"] .pad-ghost path:nth-child(2) { animation-delay: 1.7s; }
+[data-seen="true"] .pad-ghost path:nth-child(3) { animation-delay: 2.1s; }
+[data-seen="true"] .pad-ghost path:nth-child(4) { animation-delay: 2.4s; }
+[data-seen="true"] .pad-ghost path:nth-child(5) { animation-delay: 2.8s; }
+@keyframes pad-draw {
+  from { opacity: 1; }
+  to { opacity: 1; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pad-sheet { transform: none; transition: none; }
+  .pad-ring path,
+  .pad-ghost path {
+    animation: none !important;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}

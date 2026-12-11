@@ -1,0 +1,9 @@
+{
+  // Visitor notes for the portfolio's scratchpad section.
+  // Needs one secret: wrangler secret put ADMIN_PASSWORD
+  "name": "scratchpad",
+  "main": "index.js",
+  "compatibility_date": "2026-09-01",
+  "durable_objects": { "bindings": [{ "name": "BOOK", "class_name": "Book" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Book"] }]
+}

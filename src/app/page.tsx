@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { RESUME_DATA } from "@/data/resume-data";
 import { CommandMenu } from "@/components/command-menu";
 import { Clock } from "@/components/clock";
+import { Scratchpad } from "@/components/scratchpad";
 import { PrintButton } from "@/components/print-button";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ const SECTIONS = [
   { id: "index", title: "Everything else" },
   { id: "experience", title: "Experience" },
   { id: "about", title: "About" },
+  { id: "scratchpad", title: "Scratchpad" },
   { id: "contact", title: "Contact" },
 ] as const;
 
@@ -83,7 +85,7 @@ export default function Page() {
           <a href="#top" className="font-display text-base font-bold normal-case tracking-tight text-ink">
             AB<span className="text-accent-ink">.</span>
           </a>
-          <ul className="hidden items-center gap-7 lg:flex">
+          <ul className="hidden items-center gap-7 whitespace-nowrap xl:flex">
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} className="transition-colors hover:text-ink">
@@ -394,9 +396,15 @@ export default function Page() {
           </div>
         </section>
 
+      </main>
+
+      {/* ───────────── Scratchpad (full-bleed) ───────────── */}
+      <Scratchpad />
+
+      <main className="mx-auto max-w-[1400px] px-5 md:px-10 print:max-w-none print:px-0">
         {/* ───────────── Contact ───────────── */}
         <section id="contact" className="scroll-mt-20 pb-16 pt-28 md:pt-40 print:hidden">
-          <p className="meta mb-6">(05) Contact</p>
+          <p className="meta mb-6">(06) Contact</p>
           <h2 className="font-display text-[clamp(3rem,10vw,9.5rem)] font-bold leading-[0.85] tracking-[-0.055em] [font-stretch:85%]">
             Got something
             <br />
