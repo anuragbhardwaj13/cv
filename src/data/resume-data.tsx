@@ -166,6 +166,31 @@ export const RESUME_DATA = {
   ],
   projects: [
     {
+      title: "Teesri Aankh",
+      image: "/work/teesri-aankh.jpg",
+      kind: "Product",
+      year: "2026",
+      featured: true,
+      tagline: "An old phone that keeps watch for you",
+      techStack: [
+        "JavaScript",
+        "Workers AI",
+        "Durable Objects",
+        "WebSockets",
+        "Telegram Bot API",
+      ],
+      description:
+        "Prop up an old phone and tell it in Hinglish what to look for: “tell me when the milk boils over”, “the courier, not the milkman”. A vision model watches the camera, and when it happens you get a photo on Telegram. Reply to a false alarm and it learns.",
+      link: {
+        label: "Try Teesri Aankh",
+        href: "https://teesri-aankh.a4anurag13.workers.dev/",
+      },
+      architecture: {
+        label: "Architecture (PDF)",
+        href: "https://teesri-aankh.a4anurag13.workers.dev/architecture.pdf",
+      },
+    },
+    {
       title: "doc",
       image: "/work/doc.jpg",
       kind: "Product",
