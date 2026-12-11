@@ -166,6 +166,45 @@ export const RESUME_DATA = {
   ],
   projects: [
     {
+      title: "doc",
+      image: "/work/doc.jpg",
+      kind: "Product",
+      year: "2026",
+      featured: true,
+      tagline: "A shared text editor where the link is the document",
+      techStack: [
+        "TypeScript",
+        "CodeMirror 6",
+        "Yjs",
+        "Durable Objects",
+        "Cloudflare Pages",
+      ],
+      description:
+        "Real-time collaborative editor with no sign-up: open any address, start typing, and everyone on that link types with you. Edits merge through CRDTs and keep working offline, with live cursors, syntax highlighting and vim mode. Each document is its own Cloudflare Durable Object backed by SQLite.",
+      link: {
+        label: "doc.anuragb.dev",
+        href: "https://doc.anuragb.dev/",
+      },
+      architecture: {
+        label: "Architecture (PDF)",
+        href: "https://drive.google.com/file/d/1t0UjBVTIUF-jnUOT8sJW2qeVSg2ec1MF/view?usp=sharing",
+      },
+    },
+    {
+      title: "DevTools",
+      image: "/work/tools.jpg",
+      kind: "Product",
+      featured: true,
+      tagline: "52 dev & QA tools that run in the browser",
+      techStack: ["JavaScript", "ES Modules", "Service Worker", "HTML", "CSS"],
+      description:
+        "Log viewer, JSON diff and type generation, JWT, regex, cURL converter, test data and more, all client-side and offline-capable, with no build step.",
+      link: {
+        label: "tools.anuragb.dev",
+        href: "https://tools.anuragb.dev/",
+      },
+    },
+    {
       title: "The Mango Travel",
       image: "/work/mango.jpg",
       kind: "Client",
@@ -267,19 +306,6 @@ export const RESUME_DATA = {
       link: {
         label: "zapvault.in",
         href: "https://www.zapvault.in/",
-      },
-    },
-    {
-      title: "DevTools",
-      kind: "Personal",
-      featured: false,
-      tagline: "52 dev & QA tools that run in the browser",
-      techStack: ["JavaScript", "ES Modules", "Service Worker", "HTML", "CSS"],
-      description:
-        "Log viewer, JSON diff and type generation, JWT, regex, cURL converter, test data and more, all client-side and offline-capable, with no build step.",
-      link: {
-        label: "tools.anuragb.dev",
-        href: "https://tools.anuragb.dev/",
       },
     },
     {

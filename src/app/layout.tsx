@@ -8,7 +8,7 @@ import React from "react";
 export const metadata: Metadata = {
   title: "Anurag Bhardwaj: Software Engineer",
   description:
-    "Backend engineer at Freecharge. Portfolio of client and personal products: The Mango Travel, BarberBook, Master Miller, QuizMaster AI.",
+    "Backend engineer at Freecharge. Portfolio of client and personal products: doc, DevTools, The Mango Travel, BarberBook, Master Miller, QuizMaster AI.",
 };
 
 export const viewport: Viewport = {

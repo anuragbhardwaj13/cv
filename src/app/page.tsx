@@ -234,14 +234,26 @@ export default function Page() {
                       ))}
                     </ul>
 
-                    <a
-                      href={p.link.href}
-                      target="_blank"
-                      className="mt-8 inline-flex w-fit items-center gap-2 border-b border-ink pb-1 font-mono text-[12px] transition-colors hover:border-accent-ink hover:text-accent-ink md:mt-auto print:mt-1 print:border-0"
-                    >
-                      {p.link.label}
-                      <Arrow className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 print:hidden" />
-                    </a>
+                    <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 md:mt-auto md:pt-8 print:mt-1 print:pt-0">
+                      <a
+                        href={p.link.href}
+                        target="_blank"
+                        className="inline-flex w-fit items-center gap-2 border-b border-ink pb-1 font-mono text-[12px] transition-colors hover:border-accent-ink hover:text-accent-ink print:border-0"
+                      >
+                        {p.link.label}
+                        <Arrow className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 print:hidden" />
+                      </a>
+                      {"architecture" in p ? (
+                        <a
+                          href={p.architecture.href}
+                          target="_blank"
+                          className="inline-flex w-fit items-center gap-2 border-b border-ink pb-1 font-mono text-[12px] transition-colors hover:border-accent-ink hover:text-accent-ink print:border-0"
+                        >
+                          {p.architecture.label}
+                          <Arrow className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 print:hidden" />
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
 
                   <a
